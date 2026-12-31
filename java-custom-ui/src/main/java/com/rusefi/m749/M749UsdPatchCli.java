@@ -74,7 +74,7 @@ final class M749UsdPatchCli {
                         + e.getMessage(), e);
             }
         }
-        out.accept("I835 USD maintenance has offline validation only. A previous payload passed on one I862 ECU.");
+        out.accept("I835 and I862 each have one reported successful USD verification. This does not confirm first boot.");
         try (RawCanTransport transport = factory.open(o)) {
             M749UsdPatcher patcher = new M749UsdPatcher(o.client(transport, out), o.stmin, out);
             switch (o.mode) {
@@ -95,7 +95,7 @@ final class M749UsdPatchCli {
         out.accept("Apply erases/restores USD with FAP preserved; keep stable power. It cannot recover from power loss.");
         for (M749UsdPatcher.Target target : M749UsdPatcher.Target.values())
             out.accept("Supported target: MCU 70084540, " + target.description());
-        out.accept("I835 requires part 8450111647. EOPB0 stays erased for rusEFI first-boot setup. Offline validation only.");
+        out.accept("I835 requires part 8450111647. EOPB0 stays erased for rusEFI first-boot setup.");
         out.accept("A failed application or resident loader cannot launch this patcher; OEM restoration is separate.");
         out.accept("Exit 3: apply outcome unconfirmed; verify, never automatically retry. Verification requests no reset.");
         M749ConnectionOptions.usage(out);

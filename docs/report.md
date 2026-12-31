@@ -595,3 +595,23 @@ inspection. With the issue backups, the Thumb payload under Unicorn changed
 only offset 011 (00 to FF), giving page CRC C0FBFF1E -> FCEF198D. Already
 erased, wrong protection, wrong target and altered application cases made no
 flash controller writes. No CAN or physical ECU testing was performed.
+
+## 2026-12-31 - Avoid word-only SLIB register in RAM preflight (issue 10938)
+
+The I835 operator verified all 4096 USD bytes and later reported a SID 31
+timeout after EOPB0=FFFF, access=5AA5 and MCU=70084540. The next comparison
+targeted SLIB_STS0 at 40023CCC. Emulating the I832 FF01 loop at 08201F68
+confirmed byte loads even for length four. AT32F435/437 RM section 5.6
+requires word access. The timeout alone does not establish a HardFault.
+
+Removed the host SLIB probe and narrowed RAM preflight to the eight USD and
+MCU bytes. The CLI warns that SLIB cannot be checked before application
+erase. First-boot firmware still checks it before changing EOPB0.
+
+Reproduced the timeout with a simulated I832 loader before the fix. Both
+check-target and upload now pass that case without flash register reads.
+All 252 Java tests and CLI/console builds passed with both the pinned and
+local rusEFI revisions. Emulated the existing compiled bootstrap with
+128 KiB SRAM and the issue backup after the verified USD change. With
+SLIB active it reported reason 19 without option writes. With SLIB clear
+it programmed only EOPB0 to 05FA in the model. No live ECU test of the fix.

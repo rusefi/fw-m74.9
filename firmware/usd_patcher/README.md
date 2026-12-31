@@ -10,8 +10,10 @@ at the target it returns without erasing.
 | I835GC02_w2349b1 | E3186D26 | 72BA8571 | 20019E00 | 5AA5 | FFFF (erased for first boot) |
 | I862BA02_w2309v4 | D7B6B894 | B167C266 | 20019320 | FFFF | 05FA (384 KiB) |
 
-I835 has offline validation only. To exercise the bundled Thumb image with
-Unicorn 2 and the I835 backups, run
+The [I835 operator](https://github.com/rusefi/rusefi/issues/10938) reported
+successful inspection, apply and verification of all 4096 bytes. First-boot
+RAM setup is separate. To exercise the bundled Thumb image with Unicorn 2
+and the I835 backups, run
 `python3 tests/validate_usd_patcher.py FULL.bin USD.bin` from the board root.
 
 An earlier payload passed live erase/restore and result retrieval on one I862

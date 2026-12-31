@@ -25,7 +25,6 @@ class M749UploaderTest {
             putRamPreflight(0x1FFFC010, 0x05FA, 2);
             putRamPreflight(0x1FFFC000, 0xFFFF, 2);
             putRamPreflight(0xE0042000, 0x70084540, 4);
-            putRamPreflight(0x40023CCC, 0, 4);
             Arrays.fill(flash, (byte) 0xA5);
             Arrays.fill(flash, 0x24E100, 0x24F000, (byte) 0xFF);
             putHex(0x0822DFFC, "94b8b6d7");
@@ -81,6 +80,9 @@ class M749UploaderTest {
                             assertEquals(1, length);
                             return bytes(0x71, 1, 0xFF, 1, q[14] == 0 ? 0 : 1);
                         }
+                        // FF01 uses byte loads. Model the reported loss of reply at word-only SLIB_STS0.
+                        if (address >= 0x40023CCC && address < 0x40023CD0)
+                            throw new UdsClient.Timeout(0x31, "awaiting the response");
                         if (ramPreflightMemory.containsKey(address)) {
                             assertEquals(1, length);
                             int want = (q[13] & 255) << 8 | q[14] & 255;

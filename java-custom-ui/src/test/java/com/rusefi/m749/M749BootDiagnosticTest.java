@@ -44,6 +44,17 @@ class M749BootDiagnosticTest {
         assertTrue(ecu.diagnosticRequests > 64);
         assertTrue(ecu.erases.isEmpty()); assertEquals(0, ecu.resets);
     }
+    @Test void reportsFirstBootSlibRestrictionFromRetainedRecord() throws Exception {
+        int[] words = record();
+        words[2] = 19;
+        words[6] = 0x5AA5FFFF;
+        words[7] = 8;
+        seal(words);
+        String result = M749BootDiagnostic.decode(words, words[3], 6);
+        assertTrue(result.contains("RAM option blocked by SLIB restriction"));
+        assertTrue(result.contains("EOPB0=FFFF access=5AA5 SLIB=00000008"));
+    }
+
     @Test void rejectsTornWrongImageStaleAndStuckComparisons() throws Exception {
         int[] w = record(); w[8] ^= 1;
         assertThrows(IOException.class, () -> M749BootDiagnostic.decode(w, 0xA8656315, 6));

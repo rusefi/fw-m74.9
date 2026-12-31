@@ -500,13 +500,18 @@ application-session check described under selected-file writes above.
    trailer, and check space for the required loader metadata transaction.
    Before a software update, read and validate the MCU identity and RAM options.
    Accept a valid existing 384/448/512 KiB setting, or erased EOPB0=FFFF with
-   access=5AA5 and no SLIB restriction for first-boot RAM setup. Unsupported,
-   protected insufficient, malformed or unreadable settings stop before any
-   erase/download/metadata write or activation reset. The check logs the observed
-   options and does not change them. It also runs for `--check-target` software
-   images; OEM BIN restoration and calibration-only updates do not use this
-   replacement-software RAM gate. Eligibility does not replace the firmware's
-   image CRC, marker or option-write checks at startup.
+   access=5AA5 for first-boot RAM setup. Unsupported MCU IDs, insufficient
+   non-erased options, protected erased options and failed reads stop before
+   erase, download, metadata writes or activation reset. Software
+   `--check-target` uses the same checks. OEM BIN restoration and
+   calibration-only updates skip this RAM check.
+
+   **The loader cannot verify SLIB before application erase.** FF01 reads
+   individual bytes. The [AT32F435/437 reference manual, section 5.6](https://www.arterychip.com/download/RM/RM_AT32F435_437_EN_V2.06.pdf#page=111)
+   requires 32-bit accesses to flash registers, including SLIB_STS0 at
+   0x40023CCC. First-boot firmware checks SLIB with a word read before
+   programming erased EOPB0. If SLIB blocks setup, the new application
+   returns to the loader with boot reason 19 and leaves EOPB0 unchanged.
 3. Erase only the chosen domain, in 4 KiB requests. Software uses two disjoint
    ranges, preserving the calibration gap. Download each range with 34/36/37,
    honoring negotiated block length and starting the counter at zero.

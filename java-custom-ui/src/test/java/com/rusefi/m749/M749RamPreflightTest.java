@@ -43,11 +43,10 @@ class M749RamPreflightTest {
         }
     }
 
-    @Test void sufficientRamPassesWithProtectionAndSlibEnabled() throws Exception {
+    @Test void sufficientRamPassesWithProtectionEnabled() throws Exception {
         for (int option : new int[]{0x05FA, 0x06F9, 0x07F8, 0xFD02, 0xFE01, 0xFF00}) {
             M749UploaderTest.Ecu ecu = new M749UploaderTest.Ecu();
             ecu.putRamPreflight(0x1FFFC010, option, 2);
-            ecu.putRamPreflight(0x40023CCC, 8, 4);
             byte[] before = ecu.flash.clone();
             new M749Uploader(ecu, ecu.messages::add).checkTarget(software());
             assertTrue(ecu.messages.stream().anyMatch(m -> m.contains("existing RAM setting is sufficient")));
@@ -61,20 +60,19 @@ class M749RamPreflightTest {
         ecu.putRamPreflight(0x1FFFC000, 0x5AA5, 2);
         byte[] before = ecu.flash.clone();
         new M749Uploader(ecu, ecu.messages::add).checkTarget(software());
-        assertTrue(ecu.messages.stream().anyMatch(m -> m.contains("eligible for first-boot setup to 384 KiB")));
+        assertTrue(ecu.messages.stream().anyMatch(m -> m.contains("first-boot setup to 384 KiB")));
         unchanged(ecu, before);
     }
 
-    @Test void erasedOptionsRejectProtectionSlibAndWrongMcuBeforeErase() throws Exception {
-        for (int kind = 0; kind < 3; kind++) {
+    @Test void erasedOptionsRejectProtectionAndWrongMcuBeforeErase() throws Exception {
+        for (boolean protectedAccess : new boolean[]{true, false}) {
             M749UploaderTest.Ecu ecu = new M749UploaderTest.Ecu();
             ecu.putRamPreflight(0x1FFFC010, 0xFFFF, 2);
-            ecu.putRamPreflight(0x1FFFC000, kind == 0 ? 0xFFFF : 0x5AA5, 2);
-            if (kind == 1) ecu.putRamPreflight(0x40023CCC, 8, 4);
-            if (kind == 2) ecu.putRamPreflight(0xE0042000, 0x70084541, 4);
+            ecu.putRamPreflight(0x1FFFC000, protectedAccess ? 0xFFFF : 0x5AA5, 2);
+            if (!protectedAccess) ecu.putRamPreflight(0xE0042000, 0x70084541, 4);
             byte[] before = ecu.flash.clone();
             IOException error = assertThrows(IOException.class, () -> ecu.run(M749Image.Domain.SOFTWARE));
-            assertTrue(error.getMessage().contains(new String[]{"access protection", "SLIB restriction", "unsupported MCU"}[kind]));
+            assertTrue(error.getMessage().contains(protectedAccess ? "access protection" : "unsupported MCU"));
             unchanged(ecu, before);
         }
     }
@@ -113,18 +111,18 @@ class M749RamPreflightTest {
         }
     }
 
-    @Test void readPathOnlyAcceptsTheTwelveWhitelistedBytes() throws Exception {
+    @Test void readPathOnlyAcceptsOptionAndMcuBytes() throws Exception {
         M749ChecksumReaderTest.Ecu ecu = new M749ChecksumReaderTest.Ecu();
         M749ChecksumReader reader = new M749ChecksumReader(ecu);
         for (int address : new int[]{0x1FFFC000, 0x1FFFC001, 0x1FFFC010, 0x1FFFC011,
-                0xE0042000, 0xE0042001, 0xE0042002, 0xE0042003,
-                0x40023CCC, 0x40023CCD, 0x40023CCE, 0x40023CCF}) {
+                0xE0042000, 0xE0042001, 0xE0042002, 0xE0042003}) {
             assertTrue(reader.ramPreflightByteMatches(address, 0));
             assertThrows(IllegalArgumentException.class, () -> reader.readByte(address));
         }
         int sent = ecu.requests.size();
         for (int address : new int[]{0x1FFFBFFF, 0x1FFFC002, 0x1FFFC00F, 0x1FFFC012,
-                0xE0041FFF, 0xE0042004, 0x40023CCB, 0x40023CD0, 0x08000000, 0x20000040}) {
+                0xE0041FFF, 0xE0042004, 0x40023CCB, 0x40023CCC, 0x40023CCD, 0x40023CCE, 0x40023CCF,
+                0x40023CD0, 0x08000000, 0x20000040}) {
             assertThrows(IllegalArgumentException.class, () -> reader.ramPreflightByteMatches(address, 0));
         }
         for (int candidate : new int[]{-1, 256}) {

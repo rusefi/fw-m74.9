@@ -61,6 +61,32 @@ class M749TargetProfileTest {
         }
     }
 
+    @Test void erasedI835RamOptionAllowsCheckAndUploadWithoutFlashRegisterReads() throws Exception {
+        for (boolean checkOnly : new boolean[]{true, false}) {
+            M749UploaderTest.Ecu ecu = target(M749TargetProfile.I832, checkOnly);
+            ecu.putRamPreflight(0x1FFFC010, 0xFFFF, 2);
+            ecu.putRamPreflight(0x1FFFC000, 0x5AA5, 2);
+            M749Uploader uploader = new M749Uploader(ecu, ecu.messages::add);
+            if (checkOnly) {
+                uploader.checkTarget(image());
+                assertTrue(ecu.erases.isEmpty());
+                assertEquals(0, ecu.resets);
+            } else {
+                uploader.upload(image(), false);
+                assertEquals(223, ecu.erases.size());
+                assertEquals(2, ecu.resets);
+            }
+            assertTrue(ecu.messages.stream().anyMatch(m -> m.contains("EOPB0=FFFF access=5AA5 MCU=70084540")));
+            assertTrue(ecu.messages.stream().anyMatch(m -> m.contains("cannot check SLIB before application erase")));
+            for (byte[] q : ecu.requests) {
+                if (q[0] == 0x31 && q[3] == 1) {
+                    int address = ecu.big(q, 5);
+                    assertFalse(address >= 0x40023C00 && address < 0x40024000);
+                }
+            }
+        }
+    }
+
     @Test void detectsI832Ga01AndRejectsCorruptCompatibilityBytes() throws Exception {
         M749UploaderTest.Ecu ecu = new M749UploaderTest.Ecu();
         ecu.putHex(0x0822DFFC, "266d18e3");

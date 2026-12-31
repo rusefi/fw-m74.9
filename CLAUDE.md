@@ -407,3 +407,9 @@ INI; a newly generated INI also has a newly generated firmware signature.
   upload window because only the original and report survive helper upload.
   I835 maintenance preserves inactive FAP 5AA5 and skips EOPB0 after erase.
   Programming FF would produce 00FF again. See docs/usd-patcher.md.
+
+- Loader FF01 reads each byte with LDRB even for length 4. Never request
+  SLIB_STS0 (40023CCC) through FF01. The flash peripheral requires 32-bit
+  access (AT32F435/437 RM 5.6). On erased EOPB0 with access 5AA5, the
+  firmware checks SLIB with aligned word reads before programming the option.
+  A blocked setup returns to the loader with boot reason 19.

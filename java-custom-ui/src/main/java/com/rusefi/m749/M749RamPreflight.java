@@ -36,12 +36,10 @@ final class M749RamPreflight {
             throw new IOException(state + "; access protection blocks automatic RAM setup (requires access=5AA5). " +
                     "Options were not changed; clearing protection erases main flash.");
         }
-        int slib = read(0x40023CCC, 4);
-        if ((slib & 8) != 0) {
-            throw new IOException(state + String.format(" SLIB=%08X; SLIB restriction blocks automatic RAM setup", slib));
-        }
-        out.accept("RAM preflight passed: erased RAM option is eligible for first-boot setup to 384 KiB; " +
-                "firmware image checks still apply");
+        // FF01 always uses byte loads, even for a four-byte range. AT32F435 RM 5.6
+        // requires word access to SLIB_STS0. Only the firmware can make that check.
+        out.accept("RAM preflight: erased EOPB0 allows first-boot setup to 384 KiB. " +
+                "The loader cannot check SLIB before application erase. Firmware checks SLIB and image integrity before writing EOPB0.");
     }
 
     private int read(int address, int length) throws IOException, InterruptedException {

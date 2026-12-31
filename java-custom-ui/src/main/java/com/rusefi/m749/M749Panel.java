@@ -431,7 +431,7 @@ public final class M749Panel extends JPanel {
 
     private static UsdSelection chooseUsd(Component parent) {
         UsdAction action = (UsdAction) JOptionPane.showInputDialog(parent,
-                "I835GC02_w2349b1 (8450111647, offline validation only) or I862BA02_w2309v4.",
+                "I835GC02_w2349b1 (8450111647) or I862BA02_w2309v4.",
                 "USD maintenance", JOptionPane.PLAIN_MESSAGE, null, UsdAction.values(), UsdAction.INSPECT);
         if (action == null) return null;
         JFileChooser chooser = new JFileChooser();

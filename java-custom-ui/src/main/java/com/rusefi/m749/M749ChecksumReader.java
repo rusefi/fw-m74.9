@@ -39,8 +39,7 @@ final class M749ChecksumReader {
     boolean ramPreflightByteMatches(int address, int candidate) throws IOException, InterruptedException {
         if (!((address >= 0x1FFFC000 && address < 0x1FFFC002) ||
                 (address >= 0x1FFFC010 && address < 0x1FFFC012) ||
-                (address >= 0xE0042000 && address < 0xE0042004) ||
-                (address >= 0x40023CCC && address < 0x40023CD0)) ||
+                (address >= 0xE0042000 && address < 0xE0042004)) ||
                 candidate < 0 || candidate > 255) {
             throw new IllegalArgumentException("Invalid RAM preflight byte");
         }

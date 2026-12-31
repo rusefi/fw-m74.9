@@ -9,9 +9,14 @@ bytes, including flash access protection (FAP). Normal upload never erases USD.
 | I835GC02_w2349b1 (part 8450111647) | I832 / E3186D26 | 72BA8571 | 5AA5 (unprotected) | 00FF -> FFFF |
 | I862BA02_w2309v4 | I865 / D7B6B894 | B167C266 | FFFF (protected) | 00FF -> 05FA |
 
-**I835 has offline validation only.** FFFF leaves the RAM option erased.
-After verification, run `--check-target` before upload. The first boot of
-compatible rusEFI firmware programs the erased option to 05FA (384 KiB).
+The [I835 operator](https://github.com/rusefi/rusefi/issues/10938) reported
+successful inspection, apply and full-page verification. FFFF leaves the RAM
+option erased. After verification, run `--check-target` with the updated CLI
+before upload. If an older CLI timed out on SID 31 after printing
+`EOPB0=FFFF access=5AA5 MCU=70084540`, do not repeat the USD patch.
+See the [RAM preflight limits](cli-uploader.md#transaction-and-completion).
+First boot of compatible rusEFI firmware checks SLIB and image integrity
+before programming the erased option to 05FA (384 KiB).
 On I862, maintenance sets 05FA directly. An earlier payload passed live
 erase/restore on one protected I862 unit on 2026-11-09.
 
