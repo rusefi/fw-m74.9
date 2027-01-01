@@ -79,9 +79,9 @@ float getOutputValueByHash(const int hash) {
 // sd_active_rd
 		case 1301677708:
 			return engine->outputChannels.sd_active_rd;
-// isMapValid
-		case 43183663:
-			return engine->outputChannels.isMapValid;
+// instantMAPValueValid
+		case -18928239:
+			return engine->outputChannels.instantMAPValueValid;
 // triggerPageRefreshFlag
 		case -1708884225:
 			return engine->outputChannels.triggerPageRefreshFlag;
@@ -283,27 +283,6 @@ float getOutputValueByHash(const int hash) {
 // lastErrorCode
 		case -1346040258:
 			return engine->outputChannels.lastErrorCode;
-// debugFloatField1
-		case 1240443767:
-			return engine->outputChannels.debugFloatField1;
-// debugFloatField2
-		case 1240443768:
-			return engine->outputChannels.debugFloatField2;
-// debugFloatField3
-		case 1240443769:
-			return engine->outputChannels.debugFloatField3;
-// debugFloatField4
-		case 1240443770:
-			return engine->outputChannels.debugFloatField4;
-// debugFloatField5
-		case 1240443771:
-			return engine->outputChannels.debugFloatField5;
-// debugFloatField6
-		case 1240443772:
-			return engine->outputChannels.debugFloatField6;
-// debugFloatField7
-		case 1240443773:
-			return engine->outputChannels.debugFloatField7;
 // debugIntField1
 		case -183564276:
 			return engine->outputChannels.debugIntField1;
@@ -856,9 +835,9 @@ float getOutputValueByHash(const int hash) {
 // dashParkingBrake
 		case -1638049706:
 			return engine->outputChannels.dashParkingBrake;
-// transmissionSlipValid
-		case -15013385:
-			return engine->outputChannels.transmissionSlipValid;
+// transmissionSlipPercentValid
+		case 2048488:
+			return engine->outputChannels.transmissionSlipPercentValid;
 // outputShaftSpeed
 		case 1934602685:
 			return engine->outputChannels.outputShaftSpeed;
@@ -964,96 +943,144 @@ float getOutputValueByHash(const int hash) {
 // irqLoad
 		case -1467445455:
 			return engine->outputChannels.irqLoad;
-// baseDwell
-		case -1777838088:
-			return engine->ignitionState.baseDwell;
-// sparkDwell
-		case -903101570:
-			return engine->ignitionState.sparkDwell;
-// dwellDurationAngle
-		case -1208021110:
-			return engine->ignitionState.dwellDurationAngle;
-// cltTimingCorrection
-		case 256951528:
-			return engine->ignitionState.cltTimingCorrection;
-// timingIatCorrection
-		case -1886479485:
-			return engine->ignitionState.timingIatCorrection;
-// baseIgnitionAdvance
-		case 493641747:
-			return engine->ignitionState.baseIgnitionAdvance;
-// correctedIgnitionAdvance
-		case 352421907:
-			return engine->ignitionState.correctedIgnitionAdvance;
-// dwellVoltageCorrection
-		case -80612537:
-			return engine->ignitionState.dwellVoltageCorrection;
-// luaTimingAdd
-		case -309610760:
-			return engine->ignitionState.luaTimingAdd;
-// luaTimingMult
-		case -1626770351:
-			return engine->ignitionState.luaTimingMult;
-// luaIgnitionSkip
-		case -1916613921:
-			return engine->ignitionState.luaIgnitionSkip;
-// loadForIgnitionTableDot
-		case 2031242236:
-			return engine->ignitionState.loadForIgnitionTableDot;
-// trailingSparkAngle
-		case 274318471:
-			return engine->ignitionState.trailingSparkAngle;
-// rpmForIgnitionTableDot
-		case 1700636875:
-			return engine->ignitionState.rpmForIgnitionTableDot;
-// rpmForIgnitionIdleTableDot
-		case -80687031:
-			return engine->ignitionState.rpmForIgnitionIdleTableDot;
-// timingPidCorrection
-		case -319326974:
-			return engine->ignitionState.timingPidCorrection;
-// dfcoTimingRetard
-		case -735105365:
-			return engine->ignitionState.dfcoTimingRetard;
-// tractionAdvanceDrop
-		case -899895696:
-			return engine->ignitionState.tractionAdvanceDrop;
-// m_knockLevel
-		case -1571781441:
-			return engine->module<KnockController>()->m_knockLevel;
-// m_knockRetard
-		case -94443575:
-			return engine->module<KnockController>()->m_knockRetard;
-// m_knockThreshold
-		case -504596140:
-			return engine->module<KnockController>()->m_knockThreshold;
-// m_knockCount
-		case -1582096144:
-			return engine->module<KnockController>()->m_knockCount;
-// m_maximumRetard
-		case 164334513:
-			return engine->module<KnockController>()->m_maximumRetard;
-// m_knockSpectrumChannelCyl
-		case -806484581:
-			return engine->module<KnockController>()->m_knockSpectrumChannelCyl;
-// m_knockFrequencyStart
-		case -592323161:
-			return engine->module<KnockController>()->m_knockFrequencyStart;
-// m_knockFrequencyStep
-		case 1283556181:
-			return engine->module<KnockController>()->m_knockFrequencyStep;
-// m_knockFuelTrimMultiplier
-		case 95716118:
-			return engine->module<KnockController>()->m_knockFuelTrimMultiplier;
-// hasKnockRecently
-		case -96478755:
-			return engine->module<KnockController>()->hasKnockRecently;
-// hasKnockRetardNow
-		case 1438916461:
-			return engine->module<KnockController>()->hasKnockRetardNow;
-// m_isPriming
-		case -612624925:
-			return engine->module<PrimeController>()->m_isPriming;
+// rawBrakePressure
+		case -1963054131:
+			return engine->outputChannels.rawBrakePressure;
+// acPressureValid
+		case -555352782:
+			return engine->outputChannels.acPressureValid;
+// throttlePedalPositionValid
+		case 2020325542:
+			return engine->outputChannels.throttlePedalPositionValid;
+// ambientTempValid
+		case 1699033483:
+			return engine->outputChannels.ambientTempValid;
+// baroPressureValid
+		case 860423794:
+			return engine->outputChannels.baroPressureValid;
+// VBattValid
+		case 665450006:
+			return engine->outputChannels.VBattValid;
+// compressorDischargePressureValid
+		case -1403211931:
+			return engine->outputChannels.compressorDischargePressureValid;
+// compressorDischargeTempValid
+		case -35630750:
+			return engine->outputChannels.compressorDischargeTempValid;
+// egt1Valid
+		case 1374710374:
+			return engine->outputChannels.egt1Valid;
+// egt2Valid
+		case 1413845767:
+			return engine->outputChannels.egt2Valid;
+// egt3Valid
+		case 1452981160:
+			return engine->outputChannels.egt3Valid;
+// egt4Valid
+		case 1492116553:
+			return engine->outputChannels.egt4Valid;
+// egt5Valid
+		case 1531251946:
+			return engine->outputChannels.egt5Valid;
+// egt6Valid
+		case 1570387339:
+			return engine->outputChannels.egt6Valid;
+// egt7Valid
+		case 1609522732:
+			return engine->outputChannels.egt7Valid;
+// egt8Valid
+		case 1648658125:
+			return engine->outputChannels.egt8Valid;
+// flexPercentValid
+		case 1401068661:
+			return engine->outputChannels.flexPercentValid;
+// fuelTankLevelValid
+		case -1313771417:
+			return engine->outputChannels.fuelTankLevelValid;
+// highFuelPressureValid
+		case -387163494:
+			return engine->outputChannels.highFuelPressureValid;
+// lowFuelPressureValid
+		case 546054828:
+			return engine->outputChannels.lowFuelPressureValid;
+// fuelTempValid
+		case -1865174057:
+			return engine->outputChannels.fuelTempValid;
+// idlePositionSensorValid
+		case 1269816930:
+			return engine->outputChannels.idlePositionSensorValid;
+// VIgnValid
+		case -1941099063:
+			return engine->outputChannels.VIgnValid;
+// ISSValueValid
+		case -1354809183:
+			return engine->outputChannels.ISSValueValid;
+// lambdaValueValid
+		case -729543853:
+			return engine->outputChannels.lambdaValueValid;
+// lambdaValue2Valid
+		case -941837531:
+			return engine->outputChannels.lambdaValue2Valid;
+// mafMeasuredValid
+		case -1590981377:
+			return engine->outputChannels.mafMeasuredValid;
+// mafMeasured2Valid
+		case 695495249:
+			return engine->outputChannels.mafMeasured2Valid;
+// MAPValueValid
+		case -343362032:
+			return engine->outputChannels.MAPValueValid;
+// oilPressureValid
+		case 2115316498:
+			return engine->outputChannels.oilPressureValid;
+// oilTempValid
+		case -866386289:
+			return engine->outputChannels.oilTempValid;
+// outputShaftSpeedValid
+		case 2134091117:
+			return engine->outputChannels.outputShaftSpeedValid;
+// RPMValueValid
+		case -963625343:
+			return engine->outputChannels.RPMValueValid;
+// SmoothedAFRValueValid
+		case 1970592782:
+			return engine->outputChannels.SmoothedAFRValueValid;
+// SmoothedAFRValue2Valid
+		case -2031641792:
+			return engine->outputChannels.SmoothedAFRValue2Valid;
+// throttleInletPressureValid
+		case -922871072:
+			return engine->outputChannels.throttleInletPressureValid;
+// TPSValueValid
+		case -2055565047:
+			return engine->outputChannels.TPSValueValid;
+// TPS2ValueValid
+		case 1993555771:
+			return engine->outputChannels.TPS2ValueValid;
+// turboSpeedValid
+		case -532569646:
+			return engine->outputChannels.turboSpeedValid;
+// vehicleSpeedKphValid
+		case -1508647031:
+			return engine->outputChannels.vehicleSpeedKphValid;
+// wastegatePositionSensorValid
+		case 340950249:
+			return engine->outputChannels.wastegatePositionSensorValid;
+// wheelSlipRatioValid
+		case -414846559:
+			return engine->outputChannels.wheelSlipRatioValid;
+// vvtPositionB1IValid
+		case 707286758:
+			return engine->outputChannels.vvtPositionB1IValid;
+// vvtPositionB1EValid
+		case 550745186:
+			return engine->outputChannels.vvtPositionB1EValid;
+// vvtPositionB2IValid
+		case 1998754727:
+			return engine->outputChannels.vvtPositionB2IValid;
+// vvtPositionB2EValid
+		case 1842213155:
+			return engine->outputChannels.vvtPositionB2EValid;
 // fan1cranking
 		case -113087656:
 			return engine->module<FanControl1>()->cranking;
@@ -1294,6 +1321,12 @@ float getOutputValueByHash(const int hash) {
 // clutchDownState
 		case 724244513:
 			return engine->engineState.clutchDownState;
+// brakePressureValid
+		case -1521095885:
+			return engine->engineState.brakePressureValid;
+// brakeTorqueRequestValid
+		case 2106924323:
+			return engine->engineState.brakeTorqueRequestValid;
 // startStopStateToggleCounter
 		case -960645892:
 			return engine->engineState.startStopStateToggleCounter;
@@ -1342,60 +1375,12 @@ float getOutputValueByHash(const int hash) {
 // dwellActualRatio
 		case -175046954:
 			return (engine->engineState.dwellActualRatio + -1.0f) * 100.0f;
-// tpsFrom
-		case -222310512:
-			return engine->module<TpsAccelEnrichment>()->tpsFrom;
-// tpsTo
-		case 275873183:
-			return engine->module<TpsAccelEnrichment>()->tpsTo;
-// deltaTps
-		case 679204230:
-			return engine->module<TpsAccelEnrichment>()->deltaTps;
-// extraFuel
-		case -1737113771:
-			return engine->module<TpsAccelEnrichment>()->extraFuel;
-// valueFromTable
-		case -1488252226:
-			return engine->module<TpsAccelEnrichment>()->valueFromTable;
-// isAboveAccelThreshold
-		case -1769217965:
-			return engine->module<TpsAccelEnrichment>()->isAboveAccelThreshold;
-// isBelowDecelThreshold
-		case -819235516:
-			return engine->module<TpsAccelEnrichment>()->isBelowDecelThreshold;
-// isTimeToResetAccumulator
-		case -1810579338:
-			return engine->module<TpsAccelEnrichment>()->isTimeToResetAccumulator;
-// isFractionalEnrichment
-		case 1368733905:
-			return engine->module<TpsAccelEnrichment>()->isFractionalEnrichment;
-// belowEpsilon
-		case 683434680:
-			return engine->module<TpsAccelEnrichment>()->belowEpsilon;
-// tooShort
-		case -179263961:
-			return engine->module<TpsAccelEnrichment>()->tooShort;
-// fractionalInjFuel
-		case 907725845:
-			return engine->module<TpsAccelEnrichment>()->fractionalInjFuel;
-// accumulatedValue
-		case -1278331766:
-			return engine->module<TpsAccelEnrichment>()->accumulatedValue;
-// maxExtraPerCycle
-		case 29297606:
-			return engine->module<TpsAccelEnrichment>()->maxExtraPerCycle;
-// maxExtraPerPeriod
-		case 1452398905:
-			return engine->module<TpsAccelEnrichment>()->maxExtraPerPeriod;
-// maxInjectedPerPeriod
-		case 938839003:
-			return engine->module<TpsAccelEnrichment>()->maxInjectedPerPeriod;
-// cycleCnt
-		case 708409082:
-			return engine->module<TpsAccelEnrichment>()->cycleCnt;
-// luaAccelFuel
-		case -1283134357:
-			return engine->module<TpsAccelEnrichment>()->luaAccelFuel;
+// brakePressure
+		case 1637336003:
+			return engine->engineState.brakePressure;
+// brakeTorqueRequest
+		case 841220019:
+			return engine->engineState.brakeTorqueRequest;
 // dcOutput0
 		case 1242329357:
 			return engine->dc_motors.dcOutput0;
@@ -1405,15 +1390,6 @@ float getOutputValueByHash(const int hash) {
 // isEnabled0
 		case 1691876092:
 			return engine->dc_motors.isEnabled0;
-// isBurstKnockActive
-		case -235151165:
-			return engine->module<BurstKnock>()->isBurstKnockActive;
-// burstKnockRetard
-		case -638105939:
-			return engine->module<BurstKnock>()->burstKnockRetard;
-// burstKnockTpsRate
-		case -864794418:
-			return engine->module<BurstKnock>()->burstKnockTpsRate;
 // isGhostCamActive
 		case 1714983507:
 			return engine->module<GhostCam>()->isGhostCamActive;
@@ -1423,9 +1399,6 @@ float getOutputValueByHash(const int hash) {
 // luaGhostCamState
 		case -997382274:
 			return engine->module<GhostCam>()->luaGhostCamState;
-// engineSmEnabled
-		case -1253164602:
-			return engine->module<EngineStateMachine>()->engineSmEnabled;
 // engineSmIsOff
 		case -193409774:
 			return engine->module<EngineStateMachine>()->engineSmIsOff;
@@ -1489,15 +1462,6 @@ float getOutputValueByHash(const int hash) {
 // engineSmRpmRate
 		case -1550884842:
 			return engine->module<EngineStateMachine>()->engineSmRpmRate;
-// isWotEnrichmentActive
-		case 1376849540:
-			return engine->module<WotEnrichment>()->isWotEnrichmentActive;
-// wotEnrichmentTimer
-		case -1123079795:
-			return engine->module<WotEnrichment>()->wotEnrichmentTimer;
-// wotEnrichmentAfrAdder
-		case -1996371419:
-			return engine->module<WotEnrichment>()->wotEnrichmentAfrAdder;
 #if EFI_ANTILAG_SYSTEM && FULL_SD_LOGS
 // isAntilagCondition
 		case 2108966952:
@@ -1591,6 +1555,96 @@ float getOutputValueByHash(const int hash) {
 // injectorHwIssue
 		case -1237512821:
 			return engine->fuelComputer.injectorHwIssue;
+// baseDwell
+		case -1777838088:
+			return engine->ignitionState.baseDwell;
+// sparkDwell
+		case -903101570:
+			return engine->ignitionState.sparkDwell;
+// dwellDurationAngle
+		case -1208021110:
+			return engine->ignitionState.dwellDurationAngle;
+// cltTimingCorrection
+		case 256951528:
+			return engine->ignitionState.cltTimingCorrection;
+// timingIatCorrection
+		case -1886479485:
+			return engine->ignitionState.timingIatCorrection;
+// baseIgnitionAdvance
+		case 493641747:
+			return engine->ignitionState.baseIgnitionAdvance;
+// correctedIgnitionAdvance
+		case 352421907:
+			return engine->ignitionState.correctedIgnitionAdvance;
+// dwellVoltageCorrection
+		case -80612537:
+			return engine->ignitionState.dwellVoltageCorrection;
+// luaTimingAdd
+		case -309610760:
+			return engine->ignitionState.luaTimingAdd;
+// luaTimingMult
+		case -1626770351:
+			return engine->ignitionState.luaTimingMult;
+// luaIgnitionSkip
+		case -1916613921:
+			return engine->ignitionState.luaIgnitionSkip;
+// loadForIgnitionTableDot
+		case 2031242236:
+			return engine->ignitionState.loadForIgnitionTableDot;
+// trailingSparkAngle
+		case 274318471:
+			return engine->ignitionState.trailingSparkAngle;
+// rpmForIgnitionTableDot
+		case 1700636875:
+			return engine->ignitionState.rpmForIgnitionTableDot;
+// rpmForIgnitionIdleTableDot
+		case -80687031:
+			return engine->ignitionState.rpmForIgnitionIdleTableDot;
+// timingPidCorrection
+		case -319326974:
+			return engine->ignitionState.timingPidCorrection;
+// dfcoTimingRetard
+		case -735105365:
+			return engine->ignitionState.dfcoTimingRetard;
+// tractionAdvanceDrop
+		case -899895696:
+			return engine->ignitionState.tractionAdvanceDrop;
+// m_knockLevel
+		case -1571781441:
+			return engine->module<KnockController>()->m_knockLevel;
+// m_knockRetard
+		case -94443575:
+			return engine->module<KnockController>()->m_knockRetard;
+// m_knockThreshold
+		case -504596140:
+			return engine->module<KnockController>()->m_knockThreshold;
+// m_knockCount
+		case -1582096144:
+			return engine->module<KnockController>()->m_knockCount;
+// m_maximumRetard
+		case 164334513:
+			return engine->module<KnockController>()->m_maximumRetard;
+// m_knockSpectrumChannelCyl
+		case -806484581:
+			return engine->module<KnockController>()->m_knockSpectrumChannelCyl;
+// m_knockFrequencyStart
+		case -592323161:
+			return engine->module<KnockController>()->m_knockFrequencyStart;
+// m_knockFrequencyStep
+		case 1283556181:
+			return engine->module<KnockController>()->m_knockFrequencyStep;
+// m_knockFuelTrimMultiplier
+		case 95716118:
+			return engine->module<KnockController>()->m_knockFuelTrimMultiplier;
+// hasKnockRecently
+		case -96478755:
+			return engine->module<KnockController>()->hasKnockRecently;
+// hasKnockRetardNow
+		case 1438916461:
+			return engine->module<KnockController>()->hasKnockRetardNow;
+// m_isPriming
+		case -612624925:
+			return engine->module<PrimeController>()->m_isPriming;
 // throttleUseWotModel
 		case 1678125523:
 			return engine->module<ThrottleModel>()->throttleUseWotModel;
@@ -1600,6 +1654,60 @@ float getOutputValueByHash(const int hash) {
 // throttleEstimatedFlow
 		case -1312096013:
 			return engine->module<ThrottleModel>()->throttleEstimatedFlow;
+// tpsFrom
+		case -222310512:
+			return engine->module<TpsAccelEnrichment>()->tpsFrom;
+// tpsTo
+		case 275873183:
+			return engine->module<TpsAccelEnrichment>()->tpsTo;
+// deltaTps
+		case 679204230:
+			return engine->module<TpsAccelEnrichment>()->deltaTps;
+// extraFuel
+		case -1737113771:
+			return engine->module<TpsAccelEnrichment>()->extraFuel;
+// valueFromTable
+		case -1488252226:
+			return engine->module<TpsAccelEnrichment>()->valueFromTable;
+// isAboveAccelThreshold
+		case -1769217965:
+			return engine->module<TpsAccelEnrichment>()->isAboveAccelThreshold;
+// isBelowDecelThreshold
+		case -819235516:
+			return engine->module<TpsAccelEnrichment>()->isBelowDecelThreshold;
+// isTimeToResetAccumulator
+		case -1810579338:
+			return engine->module<TpsAccelEnrichment>()->isTimeToResetAccumulator;
+// isFractionalEnrichment
+		case 1368733905:
+			return engine->module<TpsAccelEnrichment>()->isFractionalEnrichment;
+// belowEpsilon
+		case 683434680:
+			return engine->module<TpsAccelEnrichment>()->belowEpsilon;
+// tooShort
+		case -179263961:
+			return engine->module<TpsAccelEnrichment>()->tooShort;
+// fractionalInjFuel
+		case 907725845:
+			return engine->module<TpsAccelEnrichment>()->fractionalInjFuel;
+// accumulatedValue
+		case -1278331766:
+			return engine->module<TpsAccelEnrichment>()->accumulatedValue;
+// maxExtraPerCycle
+		case 29297606:
+			return engine->module<TpsAccelEnrichment>()->maxExtraPerCycle;
+// maxExtraPerPeriod
+		case 1452398905:
+			return engine->module<TpsAccelEnrichment>()->maxExtraPerPeriod;
+// maxInjectedPerPeriod
+		case 938839003:
+			return engine->module<TpsAccelEnrichment>()->maxInjectedPerPeriod;
+// cycleCnt
+		case 708409082:
+			return engine->module<TpsAccelEnrichment>()->cycleCnt;
+// luaAccelFuel
+		case -1283134357:
+			return engine->module<TpsAccelEnrichment>()->luaAccelFuel;
 // wallFuelCorrection
 		case -1361470151:
 			return engine->injectionEvents.elements[0].getWallFuel().wallFuelCorrection * 1000.0f;
@@ -1609,6 +1717,77 @@ float getOutputValueByHash(const int hash) {
 // dtAutotuneActive
 		case 408698318:
 			return engine->module<InjectorDeadtimeAutotune>()->dtAutotuneActive;
+// isBurstKnockActive
+		case -235151165:
+			return engine->module<BurstKnock>()->isBurstKnockActive;
+// burstKnockRetard
+		case -638105939:
+			return engine->module<BurstKnock>()->burstKnockRetard;
+// burstKnockTpsRate
+		case -864794418:
+			return engine->module<BurstKnock>()->burstKnockTpsRate;
+// isWotEnrichmentActive
+		case 1376849540:
+			return engine->module<WotEnrichment>()->isWotEnrichmentActive;
+// wotEnrichmentTimer
+		case -1123079795:
+			return engine->module<WotEnrichment>()->wotEnrichmentTimer;
+// wotEnrichmentAfrAdder
+		case -1996371419:
+			return engine->module<WotEnrichment>()->wotEnrichmentAfrAdder;
+// indicatedTorque
+		case 1570863978:
+			return engine->module<TorqueEstimator>()->indicatedTorque;
+// adjustedTorque
+		case -1333157447:
+			return engine->module<TorqueEstimator>()->adjustedTorque;
+// mechanicalTorqueLoss
+		case 1237974155:
+			return engine->module<TorqueEstimator>()->mechanicalTorqueLoss;
+// sparkEfficiency
+		case 547926939:
+			return engine->module<TorqueEstimator>()->sparkEfficiency * 100.0f;
+// cutEfficiency
+		case -1859527514:
+			return engine->module<TorqueEstimator>()->cutEfficiency * 100.0f;
+#endif
+#if EFI_ENGINE_CONTROL && (EFI_CAN_SUPPORT || EFI_UNIT_TEST)
+// transmissionTorqueRequest
+		case 514060248:
+			return engine->module<Purple8hpGateway>()->transmissionTorqueRequest;
+// transmissionGear
+		case 184992942:
+			return engine->module<Purple8hpGateway>()->transmissionGear;
+// transmissionTargetGear
+		case 1482393621:
+			return engine->module<Purple8hpGateway>()->transmissionTargetGear;
+// transmissionSelector
+		case 824257616:
+			return engine->module<Purple8hpGateway>()->transmissionSelector;
+// transmissionShiftActive
+		case 1278182761:
+			return engine->module<Purple8hpGateway>()->transmissionShiftActive;
+// transmissionShiftDirection
+		case 492855950:
+			return engine->module<Purple8hpGateway>()->transmissionShiftDirection;
+// transmissionTorqueMode
+		case -583621292:
+			return engine->module<Purple8hpGateway>()->transmissionTorqueMode;
+// transmissionInputRpm
+		case -1243974930:
+			return engine->module<Purple8hpGateway>()->transmissionInputRpm;
+// transmissionOutputRpm
+		case -902649009:
+			return engine->module<Purple8hpGateway>()->transmissionOutputRpm;
+// transmissionOilTemperature
+		case -458043839:
+			return engine->module<Purple8hpGateway>()->transmissionOilTemperature;
+// transmissionConverterLock
+		case 698931536:
+			return engine->module<Purple8hpGateway>()->transmissionConverterLock;
+// transmissionFanRequest
+		case -1118681299:
+			return engine->module<Purple8hpGateway>()->transmissionFanRequest;
 #endif
 #if EFI_ENGINE_CONTROL && EFI_BOOST_CONTROL
 // isTpsInvalid
