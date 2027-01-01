@@ -101,6 +101,12 @@ SECTIONS {
         __m749_option_end__ = .;
     } > option_ram AT > flash1
     __m749_option_load__ = LOADADDR(.m749_option_ram);
+    /* Claim waveform setup before the broad Trigger match below. These
+       routines build the pattern at configuration time, outside the ISR. */
+    .m749_trigger_setup : ALIGN(4) {
+        *(.text.*init*P15TriggerWaveform*)
+        *(.text.*configure*P15TriggerWaveform*)
+    } > flash1
     /* Frequently executed control and interrupt code belongs in the AT32
        zero-wait window. Bound it to 128 KiB so all supported SRAM
        options (384/448/512 KiB) retain zero-wait instruction fetches.
